@@ -1,0 +1,76 @@
+# =============================================================
+# NetSentinel — .gitignore
+# Blocks license-protected datasets, secrets, models, and logs.
+# =============================================================
+
+# --- License-protected datasets (do NOT redistribute) ---
+*.csv
+*.parquet
+*.pcap
+*.pcapng
+data/
+datasets/
+
+# --- License-protected GeoIP database ---
+# MaxMind EULA forbids redistribution of GeoLite2 binaries
+*.mmdb
+GeoLite2-*
+
+# --- Trained model artifacts (regenerate via scripts/train_models.py) ---
+*.joblib
+*.pkl
+*.h5
+*.pt
+*.onnx
+models/
+
+# --- Runtime logs (contain real IPs and timestamps) ---
+*.log
+audit.log
+alerts.log
+investigate.log
+logs/
+
+# --- Secrets ---
+.env
+.env.local
+*.key
+*.pem
+secrets/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- IDE / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# --- Docker volumes / state ---
+loki-data/
+grafana-data/
+kafka-data/
+zookeeper-data/
+
+# --- Build artifacts from libbgpstream source build ---
+libbgpstream*/
+libwandio*/
+*.tar.gz

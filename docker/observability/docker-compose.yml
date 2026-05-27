@@ -1,0 +1,53 @@
+version: "3.8"
+
+networks:
+  netsentinel:
+    driver: bridge
+
+services:
+
+  loki:
+    image: grafana/loki:2.9.0
+    container_name: netsentinel-loki
+    ports:
+      - "3100:3100"
+    command: -config.file=/etc/loki/local-config.yaml
+    networks:
+      - netsentinel
+
+  promtail:
+    image: grafana/promtail:2.9.0
+    container_name: netsentinel-promtail
+    volumes:
+      - /home/lowkey/ids-project/step12:/logs:ro
+      - /home/lowkey/ids-project/step13/promtail-config.yml:/etc/promtail/config.yml:ro
+    command: -config.file=/etc/promtail/config.yml
+    networks:
+      - netsentinel
+    depends_on:
+      - loki
+
+  grafana:
+    image: grafana/grafana:10.2.0
+    container_name: netsentinel-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:-changeme}
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - grafana-storage:/var/lib/grafana
+      - /home/lowkey/ids-project/step13/grafana-datasource.yml:/etc/grafana/provisioning/datasources/loki.yml:ro
+      - /home/lowkey/ids-project/step13/grafana-dashboard.yml:/etc/grafana/provisioning/dashboards/netsentinel.yml:ro
+      - /home/lowkey/ids-project/step13/netsentinel-dashboard.json:/var/lib/grafana/dashboards/netsentinel.json:ro
+    networks:
+      - netsentinel
+    depends_on:
+      - loki
+
+volumes:
+  grafana-storage:
+
+networks:
+  netsentinel:
+    driver: bridge
