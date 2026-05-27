@@ -61,7 +61,7 @@ See [`docs/architecture.md`](docs/architecture.md) for the full Mermaid diagram 
 
 ```bash
 # 1. Clone
-git clone https://github.com/<YOUR_USERNAME>/netsentinel.git
+git clone https://github.com/<YHabibskizo>/netsentinel.git
 cd netsentinel
 
 # 2. Install Python deps (use --break-system-packages on Ubuntu 24.04 if needed)
@@ -158,4 +158,4 @@ This repository does **not** include CICIDS2017, MaxMind GeoLite2, or any AbuseI
 
 ## Contact
 
-If you're working on network security, NIDS, or telco infrastructure and want to compare notes, find me on [LinkedIn](#) or open an issue.
+If you're working on network security, NIDS, or telco infrastructure and want to compare notes, find me on [LinkedIn](https://www.linkedin.com/in/elhabibelouajri1/) or open an issue.
